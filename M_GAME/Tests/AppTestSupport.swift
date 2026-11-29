@@ -100,6 +100,42 @@ final class AudioSpy: Sendable {
     }
 }
 
+/// 지정한 메시지의 송신을 테스트가 `release()`할 때까지 붙잡는다. 다른 메시지는 바로 보낸다.
+/// 붙잡힌 메시지는 풀리기 전까지 `TestSessionClient.sentMessages`에 들어가지 않는다.
+final class SendGate: Sendable {
+    let held: ClientMessage
+    private let stream: AsyncStream<Void>
+    private let continuation: AsyncStream<Void>.Continuation
+
+    init(holding message: ClientMessage) {
+        self.held = message
+        (stream, continuation) = AsyncStream.makeStream(of: Void.self)
+    }
+
+    func wait(before message: ClientMessage) async {
+        guard message == held else { return }
+        for await _ in stream { return }
+    }
+
+    func release() {
+        continuation.yield()
+        continuation.finish()
+    }
+
+    /// `session`으로 보내기 전에 이 문을 거치는 `SessionClient`
+    func client(wrapping session: TestSessionClient) -> SessionClient {
+        let base = session.client
+        return SessionClient(
+            connect: base.connect,
+            send: { [self] message in
+                await wait(before: message)
+                try await base.send(message)
+            },
+            disconnect: base.disconnect
+        )
+    }
+}
+
 /// App 테스트 환경 하나: store, 테스트 세션, 시계, 오디오
 @MainActor
 struct AppHarness {
@@ -109,7 +145,11 @@ struct AppHarness {
     let audio: AudioSpy
     let catalog: CatalogProjection
 
-    init(phase: AppFeature.Phase? = nil, connection: AppFeature.Connection = .disconnected) throws {
+    init(
+        phase: AppFeature.Phase? = nil,
+        connection: AppFeature.Connection = .disconnected,
+        sendGate: SendGate? = nil
+    ) throws {
         let catalog = try AppFixtures.testV1()
         let session = TestSessionClient()
         let clock = TestClock()
@@ -121,7 +161,7 @@ struct AppHarness {
         self.store = TestStore(initialState: initial) {
             AppFeature()
         } withDependencies: {
-            $0.sessionClient = session.client
+            $0.sessionClient = sendGate?.client(wrapping: session) ?? session.client
             $0.catalogClient = .returning(catalog)
             $0.categoryPreferenceClient = .inMemory()
             $0.audioClient = audio.client
@@ -158,12 +198,21 @@ struct AppHarness {
         }
     }
 
-    /// 매칭 탭 → 연결 완료 → MATCH_REQUEST
+    /// 매칭 탭 → 연결 완료 → MATCH_REQUEST 송신 완료
     func matchAndConnect() async {
         await tapMatchFromDisconnected()
         session.yield(.connected, connection: 0)
         await store.receive(\.session) {
             $0.connection = .connected(generation: UUID(1))
+            $0.outbox.isSending = true
+        }
+        await receiveSendFinished()
+    }
+
+    /// 송신 하나가 끝난 것을 받는다. 기다리는 메시지가 없으면 송신 중 표시가 꺼진다.
+    func receiveSendFinished() async {
+        await store.receive(\.sendFinished) {
+            $0.outbox.isSending = false
         }
     }
 
@@ -190,9 +239,15 @@ struct AppHarness {
     /// 연결 시도를 마친 뒤 테스트 스트림을 닫고, 다른 효과까지 모두 종료됐는지 확인한다.
     func finish() async {
         if case let .connecting(generation) = store.state.connection {
+            // 로비가 매칭 중이면 연결되자마자 MATCH_REQUEST를 보낸다
+            let sendsRequest = store.state.phase.lobby?.activeRequestID != nil
             session.yield(.connected)
             await store.receive(\.session) {
                 $0.connection = .connected(generation: generation)
+                $0.outbox.isSending = sendsRequest
+            }
+            if sendsRequest {
+                await receiveSendFinished()
             }
         }
         for index in 0..<session.connectCount {

@@ -19,7 +19,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.startTapped)) {
             $0.phase.room?.isStartRequesting = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         let sent = await harness.sent()
         XCTAssertEqual(sent.last, .startGame(roomID: TestID.room1))
         await harness.finish()
@@ -34,7 +37,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.leaveTapped)) {
             $0.phase.room?.isLeaving = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.receive(.roomLeft(WireV1.RoomPayload(roomID: TestID.room1))) {
             $0.phase = .lobby(LobbyReducer.State())
         }
@@ -62,7 +68,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.leaveTapped)) {
             $0.phase.room?.isLeaving = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.receive(.roomLeft(WireV1.RoomPayload(roomID: TestID.room1))) {
             $0.phase = .lobby(LobbyReducer.State())
         }
@@ -76,7 +85,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.leaveTapped)) {
             $0.phase.room?.isLeaving = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.receive(.roomLeft(WireV1.RoomPayload(roomID: TestID.room2)))
         await harness.finish()
     }
@@ -104,7 +116,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.leaveTapped)) {
             $0.phase.room?.isLeaving = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.receive(.playerKicked(WireV1.RoomPayload(roomID: TestID.room1))) {
             $0.phase = .lobby(LobbyReducer.State())
             $0.alert = .kicked
@@ -148,11 +163,14 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.startTapped)) {
             $0.phase.room?.isStartRequesting = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
         await harness.store.receive(\.sendFailed) {
             $0.connection = .disconnected
             $0.phase = .lobby(LobbyReducer.State())
             $0.alert = .disconnected
+            $0.outbox.isSending = false
         }
     }
 
@@ -201,7 +219,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.room(.leaveTapped)) {
             $0.phase.room?.isLeaving = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.receive(.roomLeft(WireV1.RoomPayload(roomID: TestID.room1))) {
             $0.phase = .lobby(LobbyReducer.State())
         }
@@ -212,7 +233,10 @@ final class AppRoomTransitionTests: XCTestCase {
         await harness.store.send(.lobby(.matchButtonTapped)) {
             $0.phase.lobby?.phase = .matching(requestID: TestID.request(2))
         }
-        await harness.store.receive(\.lobby.delegate.requestMatch)
+        await harness.store.receive(\.lobby.delegate.requestMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         let sent = await harness.sent()
         XCTAssertEqual(sent.last, .matchRequest(WireV1.MatchRequestPayload(
             requestID: TestID.request(2),

@@ -21,6 +21,18 @@ struct AppFeature {
         var phase: Phase = .lobby(LobbyReducer.State())
         /// 화면 전환을 동반하는 알럿. 문구는 `AppCopy`가 정한다.
         var alert: AppAlert?
+        /// 현재 연결로 보낼 메시지. 액션 순서대로 하나씩 보낸다.
+        var outbox = Outbox()
+    }
+
+    /// 송신 대기열. 송신 효과는 서로 독립된 Task라 그대로 두면 서버 도착 순서가 바뀔 수 있다.
+    /// 예: MATCH_CANCEL보다 MATCH_REQUEST가 먼저 가면 서버가 새 요청을 ALREADY_MATCHING으로 거절한다 (protocol.md MATCH_FAILED).
+    /// 그래서 한 번에 하나만 보내고, 그 송신이 끝나면 다음 메시지를 보낸다.
+    struct Outbox: Equatable {
+        /// 보내는 중인 메시지가 있다
+        var isSending = false
+        /// 보내는 중인 메시지 뒤에서 기다리는 메시지 (먼저 들어온 순서)
+        var pending: [ClientMessage] = []
     }
 
     /// 연결 상태와 연결 세대. 세대는 연결을 시작할 때마다 새로 만든다 (design 6, 9).
@@ -85,6 +97,8 @@ struct AppFeature {
         /// 연결 효과가 스트림 순서대로 보낸다 (INV-07)
         case session(generation: UUID, event: SessionEvent)
         case connectTimedOut(generation: UUID)
+        /// 송신 하나가 끝났다. 기다리는 메시지가 있으면 다음 것을 보낸다.
+        case sendFinished(generation: UUID)
         case sendFailed(generation: UUID)
         case alertDismissed
     }
@@ -122,7 +136,7 @@ struct AppFeature {
             case let .lobby(.delegate(.cancelMatch(requestID))):
                 // 연결 중이면 요청도 나가지 않았으므로 보내지 않는다 (REQ-CANCEL-04, design 9)
                 guard case let .connected(generation) = state.connection else { return .none }
-                return send(.matchCancel(requestID: requestID), generation: generation)
+                return send(.matchCancel(requestID: requestID), generation: generation, state: &state)
 
             case .lobby:
                 return .none
@@ -132,7 +146,7 @@ struct AppFeature {
                     Self.logger.error("연결 없이 방 메시지 송신 시도, 버림: \(message.type, privacy: .public)")
                     return .none
                 }
-                return send(message, generation: generation)
+                return send(message, generation: generation, state: &state)
 
             case .room:
                 return .none
@@ -152,6 +166,15 @@ struct AppFeature {
                     connectionLost(state: &state),
                     .run { _ in await sessionClient.disconnect() }
                 )
+
+            case let .sendFinished(generation):
+                // 이전 세대의 송신 결과다. 그 세대의 대기열은 연결이 끊길 때 이미 비웠다.
+                guard generation == state.connection.generation else { return .none }
+                guard !state.outbox.pending.isEmpty else {
+                    state.outbox.isSending = false
+                    return .none
+                }
+                return transmit(state.outbox.pending.removeFirst(), generation: generation)
 
             case let .sendFailed(generation):
                 // design 8 "송신 실패": 현재 세대 연결 끊김과 같게 처리
@@ -173,7 +196,7 @@ struct AppFeature {
     private func requestMatch(_ payload: WireV1.MatchRequestPayload, state: inout State) -> Effect<Action> {
         switch state.connection {
         case let .connected(generation):
-            return send(.matchRequest(payload), generation: generation)
+            return send(.matchRequest(payload), generation: generation, state: &state)
         case .connecting:
             // 연결되면 로비의 활성 요청으로 보낸다
             return .none
@@ -219,7 +242,7 @@ struct AppFeature {
             )
             return .merge(
                 .cancel(id: CancelID.connectTimeout),
-                send(.matchRequest(payload), generation: generation)
+                send(.matchRequest(payload), generation: generation, state: &state)
             )
 
         case let .message(message):
@@ -237,6 +260,12 @@ struct AppFeature {
     /// REQ-FAIL-02, design 9 `.disconnected` 열. 매칭 대기나 방이면 알럿과 조건 선택, 아니면 연결 상태만 바꾼다.
     private func connectionLost(state: inout State) -> Effect<Action> {
         state.connection = .disconnected
+        // 끊긴 연결로 보내려던 메시지는 버린다. 다음 연결은 빈 대기열로 시작한다.
+        let dropped = state.outbox.pending.count
+        if dropped > 0 {
+            Self.logger.debug("연결이 끊겨 보내지 못한 메시지 \(dropped)개를 버림")
+        }
+        state.outbox = Outbox()
         let cleanup: Effect<Action> = .merge(
             .cancel(id: CancelID.connection),
             .cancel(id: CancelID.connectTimeout)
@@ -252,10 +281,22 @@ struct AppFeature {
         }
     }
 
-    private func send(_ message: ClientMessage, generation: UUID) -> Effect<Action> {
+    /// 보내는 중인 메시지가 있으면 대기열 뒤에 넣고, 없으면 바로 보낸다. 서버에는 액션 순서대로 도착한다.
+    private func send(_ message: ClientMessage, generation: UUID, state: inout State) -> Effect<Action> {
+        guard !state.outbox.isSending else {
+            state.outbox.pending.append(message)
+            return .none
+        }
+        state.outbox.isSending = true
+        return transmit(message, generation: generation)
+    }
+
+    /// 메시지 하나를 보낸다. 끝나면 `.sendFinished`, 실패하면 `.sendFailed`를 보낸다.
+    private func transmit(_ message: ClientMessage, generation: UUID) -> Effect<Action> {
         .run { send in
             do {
                 try await sessionClient.send(message)
+                await send(.sendFinished(generation: generation))
             } catch {
                 Self.logger.error("송신 실패: \(message.type, privacy: .public)")
                 await send(.sendFailed(generation: generation))
