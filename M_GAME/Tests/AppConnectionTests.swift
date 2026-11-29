@@ -62,7 +62,9 @@ final class AppConnectionTests: XCTestCase {
         harness.session.yield(.connected, connection: 0)
         await harness.store.receive(\.session) {
             $0.connection = .connected(generation: UUID(1))
+            $0.outbox.isSending = true
         }
+        await harness.receiveSendFinished()
         let sent = await harness.sent()
         XCTAssertEqual(sent, [.matchRequest(WireV1.MatchRequestPayload(
             requestID: TestID.request(2),
@@ -170,11 +172,17 @@ final class AppConnectionTests: XCTestCase {
         await harness.store.send(.lobby(.cancelButtonTapped)) {
             $0.phase.lobby?.phase = .selecting
         }
-        await harness.store.receive(\.lobby.delegate.cancelMatch)
+        await harness.store.receive(\.lobby.delegate.cancelMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.store.send(.lobby(.matchButtonTapped)) {
             $0.phase.lobby?.phase = .matching(requestID: TestID.request(2))
         }
-        await harness.store.receive(\.lobby.delegate.requestMatch)
+        await harness.store.receive(\.lobby.delegate.requestMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         let sent = await harness.sent()
         XCTAssertEqual(sent, [
             harness.matchRequest0,
@@ -206,7 +214,10 @@ final class AppConnectionTests: XCTestCase {
         await harness.store.send(.lobby(.cancelButtonTapped)) {
             $0.phase.lobby?.phase = .selecting
         }
-        await harness.store.receive(\.lobby.delegate.cancelMatch)
+        await harness.store.receive(\.lobby.delegate.cancelMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         harness.session.yield(.disconnected(.normal), connection: 0)
         await harness.store.receive(\.session) {
             $0.connection = .disconnected
@@ -257,10 +268,16 @@ final class AppConnectionTests: XCTestCase {
         // design 8 "송신 실패", 9번 표 마지막 열
         let harness = try AppHarness()
         harness.session.setSendError(TestSessionSendError())
-        await harness.matchAndConnect()
+        await harness.tapMatchFromDisconnected()
+        harness.session.yield(.connected, connection: 0)
+        await harness.store.receive(\.session) {
+            $0.connection = .connected(generation: UUID(1))
+            $0.outbox.isSending = true
+        }
         await harness.store.receive(\.sendFailed) {
             $0.connection = .disconnected
             $0.alert = .disconnected
+            $0.outbox.isSending = false
         }
         await harness.store.receive(\.lobby.matchEnded) {
             $0.phase.lobby?.phase = .selecting
@@ -299,7 +316,9 @@ final class AppConnectionTests: XCTestCase {
         harness.session.yield(.connected, connection: 1)
         await harness.store.receive(\.session) {
             $0.connection = .connected(generation: UUID(3))
+            $0.outbox.isSending = true
         }
+        await harness.receiveSendFinished()
         let sent = await harness.sent()
         XCTAssertEqual(sent.last, .matchRequest(WireV1.MatchRequestPayload(
             requestID: TestID.request(2),

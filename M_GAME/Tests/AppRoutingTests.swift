@@ -39,7 +39,10 @@ final class AppRoutingTests: XCTestCase {
         await harness.store.send(.lobby(.cancelButtonTapped)) {
             $0.phase.lobby?.phase = .selecting
         }
-        await harness.store.receive(\.lobby.delegate.cancelMatch)
+        await harness.store.receive(\.lobby.delegate.cancelMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
 
         let cancelled = TestID.request(0)
         await harness.receive(.matchWaiting(WireV1.RequestPayload(requestID: cancelled)))
@@ -58,11 +61,17 @@ final class AppRoutingTests: XCTestCase {
         await harness.store.send(.lobby(.cancelButtonTapped)) {
             $0.phase.lobby?.phase = .selecting
         }
-        await harness.store.receive(\.lobby.delegate.cancelMatch)
+        await harness.store.receive(\.lobby.delegate.cancelMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.store.send(.lobby(.matchButtonTapped)) {
             $0.phase.lobby?.phase = .matching(requestID: TestID.request(2))
         }
-        await harness.store.receive(\.lobby.delegate.requestMatch)
+        await harness.store.receive(\.lobby.delegate.requestMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
 
         // A의 WELCOME → 매칭 대기(B) 유지
         await harness.receive(.welcome(AppFixtures.welcome(requestID: TestID.request(0), roomID: TestID.room1)))
@@ -170,7 +179,10 @@ final class AppRoutingTests: XCTestCase {
         await harness.store.send(.lobby(.matchButtonTapped)) {
             $0.phase.lobby?.phase = .matching(requestID: TestID.request(2))
         }
-        await harness.store.receive(\.lobby.delegate.requestMatch)
+        await harness.store.receive(\.lobby.delegate.requestMatch) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         let welcome = AppFixtures.welcome(requestID: TestID.request(2), roomID: TestID.room2)
         await harness.receive(.welcome(welcome)) {
             $0.phase = .room(AppFixtures.roomState(welcome))
@@ -187,7 +199,10 @@ final class AppRoutingTests: XCTestCase {
         await harness.store.send(.room(.leaveTapped)) {
             $0.phase.room?.isLeaving = true
         }
-        await harness.store.receive(\.room.delegate.send)
+        await harness.store.receive(\.room.delegate.send) {
+            $0.outbox.isSending = true
+        }
+        await harness.receiveSendFinished()
         await harness.receive(.roomLeft(WireV1.RoomPayload(roomID: roomID))) {
             $0.phase = .lobby(LobbyReducer.State())
         }
