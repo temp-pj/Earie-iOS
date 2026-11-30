@@ -5,9 +5,9 @@ require "socket"
 
 default_platform(:ios)
 
-# 통합 테스트가 붙는 서버 (tasks.md 9번). temp-pj/Earie-ws feature/random-matchmaking, S1(#45) 병합 커밋.
+# 통합 테스트가 붙는 서버 (tasks.md 9번). temp-pj/Earie-ws develop, real-catalog(#61) 병합 커밋.
 INTEGRATION_SERVER_REPO = "https://github.com/temp-pj/Earie-ws.git"
-INTEGRATION_SERVER_SHA = "38266529d6f3b52544829833534da254d420cf32"
+INTEGRATION_SERVER_SHA = "199dbbeb5e7336035c396ff2f31fdac2a0cdcbb2"
 # 서버는 :8080 고정으로 뜬다 (cmd/server/main.go). 테스트 쪽 주소는 IntegrationPlayer.host.
 INTEGRATION_SERVER_PORT = 8080
 INTEGRATION_READY_TIMEOUT = 60

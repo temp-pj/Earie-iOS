@@ -66,6 +66,11 @@ final class LobbyReducerTests: XCTestCase {
         XCTAssertEqual(state.candidates(for: .decade), [])
     }
 
+    func test_로비에_그리는_축은_연대_성별_장르_순서다() {
+        // 구성 축은 화면에 두지 않는다 (real-catalog REQ-08, DONE-06).
+        XCTAssertEqual(Axis.visible, [.decade, .gender, .genre])
+    }
+
     func test_저장값이_없으면_진입_시_전부_상관없음으로_시작하고_매칭할_수_있다() async throws {
         let (store, _) = try await makeLoadedStore()
         XCTAssertEqual(store.state.selection, allAny)

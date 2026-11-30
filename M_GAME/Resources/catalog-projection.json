@@ -1,17 +1,38 @@
 {
-  "version": "test-v1",
+  "version": "2026.11.1",
   "decades": [
+    "2000s",
     "2010s",
     "2020s"
   ],
   "genres": [
     {
-      "id": "korean_ballad",
-      "label": "Synthetic ballad (test only)"
+      "id": "ballad",
+      "label": "발라드"
     },
     {
-      "id": "synthetic_pop",
-      "label": "Synthetic pop (test only)"
+      "id": "dance",
+      "label": "댄스"
+    },
+    {
+      "id": "hiphop",
+      "label": "힙합"
+    },
+    {
+      "id": "rnb",
+      "label": "R&B"
+    },
+    {
+      "id": "rock",
+      "label": "락"
+    },
+    {
+      "id": "indie",
+      "label": "인디"
+    },
+    {
+      "id": "pop",
+      "label": "팝송"
     }
   ],
   "allowedRequests": [
@@ -22,7 +43,295 @@
       "genre": "any"
     },
     {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "ballad"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "dance"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "hiphop"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rnb"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rock"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "indie"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "pop"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "any"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "ballad"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "dance"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "rnb"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "pop"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "any"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "ballad"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "dance"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "rnb"
+    },
+    {
+      "decade": "any",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "pop"
+    },
+    {
       "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "any"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "ballad"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "dance"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "hiphop"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rnb"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rock"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "indie"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "pop"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "any"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "ballad"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "dance"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "rnb"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "pop"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "any"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "ballad"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "dance"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "rnb"
+    },
+    {
+      "decade": "all",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "pop"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "any"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "dance"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "hiphop"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rock"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "pop"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "any"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "any"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2000s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "pop"
+    },
+    {
+      "decade": "2010s",
       "artistType": "any",
       "gender": "any",
       "genre": "any"
@@ -31,19 +340,181 @@
       "decade": "2010s",
       "artistType": "any",
       "gender": "any",
-      "genre": "korean_ballad"
+      "genre": "ballad"
     },
     {
       "decade": "2010s",
-      "artistType": "solo",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "dance"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "hiphop"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rock"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "indie"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "pop"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "any"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "dance"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "pop"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
       "gender": "female",
-      "genre": "korean_ballad"
+      "genre": "any"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "dance"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2010s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "pop"
     },
     {
       "decade": "2020s",
-      "artistType": "group",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "any"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "dance"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "hiphop"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "rock"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "any",
+      "genre": "indie"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
       "gender": "male",
-      "genre": "synthetic_pop"
+      "genre": "any"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "male",
+      "genre": "rnb"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "any"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "ballad"
+    },
+    {
+      "decade": "2020s",
+      "artistType": "any",
+      "gender": "female",
+      "genre": "dance"
     }
   ],
   "pools": [
@@ -54,34 +525,673 @@
         "gender": "all",
         "genre": "all"
       },
-      "songCount": 20
+      "songCount": 21188
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "ballad"
+      },
+      "songCount": 6041
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "dance"
+      },
+      "songCount": 2880
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "hiphop"
+      },
+      "songCount": 3156
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rnb"
+      },
+      "songCount": 2863
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rock"
+      },
+      "songCount": 2475
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "indie"
+      },
+      "songCount": 1554
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "pop"
+      },
+      "songCount": 1941
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "all"
+      },
+      "songCount": 13428
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "ballad"
+      },
+      "songCount": 3651
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "dance"
+      },
+      "songCount": 1298
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "hiphop"
+      },
+      "songCount": 2858
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rnb"
+      },
+      "songCount": 1815
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rock"
+      },
+      "songCount": 1918
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "indie"
+      },
+      "songCount": 1050
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "pop"
+      },
+      "songCount": 948
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "all"
+      },
+      "songCount": 6878
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "ballad"
+      },
+      "songCount": 2242
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "dance"
+      },
+      "songCount": 1446
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "rnb"
+      },
+      "songCount": 1002
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "rock"
+      },
+      "songCount": 358
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "indie"
+      },
+      "songCount": 382
+    },
+    {
+      "category": {
+        "decade": "all",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "pop"
+      },
+      "songCount": 912
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "all"
+      },
+      "songCount": 5075
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "ballad"
+      },
+      "songCount": 1455
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "dance"
+      },
+      "songCount": 605
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "hiphop"
+      },
+      "songCount": 555
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rnb"
+      },
+      "songCount": 672
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rock"
+      },
+      "songCount": 635
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "pop"
+      },
+      "songCount": 735
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "all"
+      },
+      "songCount": 2926
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "ballad"
+      },
+      "songCount": 939
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "hiphop"
+      },
+      "songCount": 505
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rnb"
+      },
+      "songCount": 369
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rock"
+      },
+      "songCount": 487
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "all"
+      },
+      "songCount": 1772
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "ballad"
+      },
+      "songCount": 471
+    },
+    {
+      "category": {
+        "decade": "2000s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "pop"
+      },
+      "songCount": 424
     },
     {
       "category": {
         "decade": "2010s",
         "artistType": "all",
         "gender": "all",
-        "genre": "korean_ballad"
+        "genre": "all"
       },
-      "songCount": 10
+      "songCount": 10355
     },
     {
       "category": {
         "decade": "2010s",
-        "artistType": "solo",
-        "gender": "female",
-        "genre": "korean_ballad"
+        "artistType": "all",
+        "gender": "all",
+        "genre": "ballad"
       },
-      "songCount": 10
+      "songCount": 3187
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "dance"
+      },
+      "songCount": 1439
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "hiphop"
+      },
+      "songCount": 1753
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rnb"
+      },
+      "songCount": 1307
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rock"
+      },
+      "songCount": 1095
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "indie"
+      },
+      "songCount": 843
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "pop"
+      },
+      "songCount": 896
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "all"
+      },
+      "songCount": 6685
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "ballad"
+      },
+      "songCount": 1804
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "dance"
+      },
+      "songCount": 688
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "hiphop"
+      },
+      "songCount": 1614
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rnb"
+      },
+      "songCount": 845
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rock"
+      },
+      "songCount": 871
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "indie"
+      },
+      "songCount": 567
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "pop"
+      },
+      "songCount": 481
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "all"
+      },
+      "songCount": 3358
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "ballad"
+      },
+      "songCount": 1303
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "dance"
+      },
+      "songCount": 728
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "rnb"
+      },
+      "songCount": 439
+    },
+    {
+      "category": {
+        "decade": "2010s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "pop"
+      },
+      "songCount": 380
     },
     {
       "category": {
         "decade": "2020s",
-        "artistType": "group",
-        "gender": "male",
-        "genre": "synthetic_pop"
+        "artistType": "all",
+        "gender": "all",
+        "genre": "all"
       },
-      "songCount": 10
+      "songCount": 4878
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "ballad"
+      },
+      "songCount": 1056
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "dance"
+      },
+      "songCount": 685
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "hiphop"
+      },
+      "songCount": 826
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rnb"
+      },
+      "songCount": 858
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "rock"
+      },
+      "songCount": 583
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "all",
+        "genre": "indie"
+      },
+      "songCount": 558
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "all"
+      },
+      "songCount": 3173
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "ballad"
+      },
+      "songCount": 651
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "hiphop"
+      },
+      "songCount": 719
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rnb"
+      },
+      "songCount": 583
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "rock"
+      },
+      "songCount": 411
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "male",
+        "genre": "indie"
+      },
+      "songCount": 388
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "all"
+      },
+      "songCount": 1559
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "ballad"
+      },
+      "songCount": 389
+    },
+    {
+      "category": {
+        "decade": "2020s",
+        "artistType": "all",
+        "gender": "female",
+        "genre": "dance"
+      },
+      "songCount": 391
     }
   ]
 }

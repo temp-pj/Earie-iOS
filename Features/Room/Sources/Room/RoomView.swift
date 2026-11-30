@@ -82,7 +82,6 @@ private struct CategoryView: View {
     var body: some View {
         VStack(alignment: .leading) {
             Text("\(RoomViewText.decade): \(label.decade)")
-            Text("\(RoomViewText.artistType): \(label.artistType)")
             Text("\(RoomViewText.gender): \(label.gender)")
             Text("\(RoomViewText.genre): \(label.genre)")
         }
@@ -181,7 +180,6 @@ private struct GameView: View {
 private enum RoomViewText {
     static let host = "방장"
     static let decade = "연대"
-    static let artistType = "구성"
     static let gender = "성별"
     static let genre = "장르"
     static let winner = "승자"

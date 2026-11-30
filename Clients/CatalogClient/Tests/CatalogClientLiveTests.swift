@@ -1,5 +1,6 @@
 import ClientCatalog
 import ClientCatalogLive
+import CryptoKit
 import Foundation
 import Models
 import XCTest
@@ -25,7 +26,8 @@ final class CatalogClientLiveTests: XCTestCase {
         XCTAssertEqual(catalog, Self.testV1)
     }
 
-    func test_앱_번들_카탈로그는_fixture와_바이트가_같다() throws {
+    /// 앱 번들 카탈로그는 서버 실제 카탈로그 `2026.11.1`의 projection을 그대로 둔 것이다 (real-catalog REQ-01, 06).
+    func test_앱_번들_카탈로그는_실제_카탈로그_2026_11_1이다() throws {
         let repositoryRoot = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent() // Tests
             .deletingLastPathComponent() // CatalogClient
@@ -33,7 +35,16 @@ final class CatalogClientLiveTests: XCTestCase {
             .deletingLastPathComponent()
         let appResource = repositoryRoot.appendingPathComponent("M_GAME/Resources/catalog-projection.json")
 
-        XCTAssertEqual(try Data(contentsOf: appResource), try CatalogFixtures.data("catalog-projection"))
+        let digest = SHA256.hash(data: try Data(contentsOf: appResource))
+        let hex = digest.map { String(format: "%02x", $0) }.joined()
+        XCTAssertEqual(hex, "626464a3fe7692d2a1aceebba9eba720bee916eecd4b759479475fbbd7675173")
+
+        let catalog = try CatalogClient.live(fileURL: appResource).load()
+        XCTAssertEqual(catalog.version, "2026.11.1")
+        XCTAssertFalse(catalog.allowedRequests.isEmpty)
+        for request in catalog.allowedRequests {
+            XCTAssertEqual(request.artistType, "any", "\(request)")
+        }
     }
 
     func test_앱_번들_파일_이름은_catalog_projection이다() {
