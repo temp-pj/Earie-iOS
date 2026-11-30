@@ -44,6 +44,9 @@ public struct LobbyReducer {
         case artistType
         case gender
         case genre
+
+        /// 로비에 섹션으로 그리는 축과 순서. 구성 축은 화면에 두지 않고 선택값은 기본값 `any`로 남는다 (real-catalog REQ-08, 09).
+        public static let visible: [LobbyReducer.Axis] = [.decade, .gender, .genre]
     }
 
     /// 화면에 그릴 후보 하나

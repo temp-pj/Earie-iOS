@@ -29,7 +29,7 @@ public struct LobbyView: View {
             case .unavailable:
                 Section { Text("지금은 매칭을 이용할 수 없어요") }
             case .available:
-                ForEach(LobbyReducer.Axis.allCases, id: \.self) { axis in
+                ForEach(LobbyReducer.Axis.visible, id: \.self) { axis in
                     Section(axis.title) {
                         ForEach(store.state.candidates(for: axis)) { candidate in
                             candidateRow(candidate, axis: axis)
