@@ -6,10 +6,10 @@
 |---|---|
 | 원본 저장소 | https://github.com/temp-pj/Earie-ws |
 | 원본 경로 | `docs/specs/random-matchmaking/protocol.md`, `docs/specs/random-matchmaking/fixtures/` |
-| 원본 브랜치 | `feature/random-matchmaking` |
-| 복사 기준 커밋 | `8a7587fc17d61875a3f7312ae16904df7e721e78` |
-| protocol.md 계약 SHA | `7683c2507dad2c61da83bbede40651a3330c6fde` (복사 기준 커밋까지 변경 없음) |
-| 계약 버전 | v1 |
-| 복사일 | 2026-11-25 |
+| 원본 브랜치 | `develop` |
+| 복사 기준 커밋 | `199dbbeb5e7336035c396ff2f31fdac2a0cdcbb2` |
+| protocol.md 계약 SHA | `ce9f280b34d40f4415a8efc618c84a2c08670ff5` (복사 기준 커밋까지 변경 없음) |
+| 계약 버전 | v1 (문서 v1.1) |
+| 복사일 | 2026-11-30 |
 
 - `fixtures/README.md`의 실행 명령(`go test ...`)은 서버 기준이다. iOS에서의 사용법은 `tasks.md` T1을 따른다.
